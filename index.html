@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>مَكسب | MAKSAB — منصة تعليم التداول والانضباط النفسي</title>
 
   <!-- Google Fonts: IBM Plex Sans Arabic & Inter -->
@@ -51,12 +51,16 @@
 
     html, body {
       width: 100%;
+      max-width: 100vw;
       min-height: 100%;
       background-color: var(--bg-navy);
       color: var(--text-primary);
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
 
     html[lang="en"] body {
@@ -80,6 +84,7 @@
     button, input, select {
       font-family: inherit;
       color: inherit;
+      touch-action: manipulation;
     }
 
     .hidden { display: none !important; }
@@ -137,12 +142,12 @@
     }
 
     @keyframes ticker-rtl {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(50%, 0, 0); }
     }
     @keyframes ticker-ltr {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     /* =========================================================
@@ -341,12 +346,12 @@
 
     .hero-copy {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translate3d(0, 16px, 0);
       transition: opacity 1s var(--ease-out-lux) 0.55s, transform 1s var(--ease-out-lux) 0.55s;
     }
     .hero-copy.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-title {
@@ -497,12 +502,12 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-soft);
       padding: 28px;
-      transform: translateY(14px) scale(0.97);
+      transform: translate3d(0, 14px, 0) scale(0.97);
       transition: transform 0.28s var(--ease-out-lux);
     }
 
     .modal-overlay.open .modal-card {
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .modal-header {
@@ -565,7 +570,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
-      font-size: 0.92rem;
+      font-size: 16px;
       color: var(--text-primary);
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -928,7 +933,51 @@
             <option value="+964">العراق — Iraq (+964)</option>
             <option value="+966">السعودية — Saudi Arabia (+966)</option>
             <option value="+971">الإمارات — UAE (+971)</option>
+            <option value="+965">الكويت — Kuwait (+965)</option>
+            <option value="+974">قطر — Qatar (+974)</option>
+            <option value="+973">البحرين — Bahrain (+973)</option>
+            <option value="+968">عُمان — Oman (+968)</option>
+            <option value="+962">الأردن — Jordan (+962)</option>
+            <option value="+961">لبنان — Lebanon (+961)</option>
+            <option value="+963">سوريا — Syria (+963)</option>
+            <option value="+967">اليمن — Yemen (+967)</option>
             <option value="+20">مصر — Egypt (+20)</option>
+            <option value="+212">المغرب — Morocco (+212)</option>
+            <option value="+213">الجزائر — Algeria (+213)</option>
+            <option value="+216">تونس — Tunisia (+216)</option>
+            <option value="+218">ليبيا — Libya (+218)</option>
+            <option value="+249">السودان — Sudan (+249)</option>
+            <option value="+90">تركيا — Turkey (+90)</option>
+            <option value="+98">إيران — Iran (+98)</option>
+            <option value="+1">الولايات المتحدة / كندا — USA & Canada (+1)</option>
+            <option value="+44">المملكة المتحدة — United Kingdom (+44)</option>
+            <option value="+49">ألمانيا — Germany (+49)</option>
+            <option value="+33">فرنسا — France (+33)</option>
+            <option value="+39">إيطاليا — Italy (+39)</option>
+            <option value="+34">إسبانيا — Spain (+34)</option>
+            <option value="+31">هولندا — Netherlands (+31)</option>
+            <option value="+46">السويد — Sweden (+46)</option>
+            <option value="+47">النرويج — Norway (+47)</option>
+            <option value="+41">سويسرا — Switzerland (+41)</option>
+            <option value="+43">النمسا — Austria (+43)</option>
+            <option value="+32">بلجيكا — Belgium (+32)</option>
+            <option value="+7">روسيا / كازاخستان — Russia (+7)</option>
+            <option value="+86">الصين — China (+86)</option>
+            <option value="+81">اليابان — Japan (+81)</option>
+            <option value="+82">كوريا الجنوبية — South Korea (+82)</option>
+            <option value="+91">الهند — India (+91)</option>
+            <option value="+92">باكستان — Pakistan (+92)</option>
+            <option value="+60">ماليزيا — Malaysia (+60)</option>
+            <option value="+62">إندونيسيا — Indonesia (+62)</option>
+            <option value="+65">سنغافورة — Singapore (+65)</option>
+            <option value="+61">أستراليا — Australia (+61)</option>
+            <option value="+64">نيوزيلندا — New Zealand (+64)</option>
+            <option value="+55">البرازيل — Brazil (+55)</option>
+            <option value="+52">المكسيك — Mexico (+52)</option>
+            <option value="+54">الأرجنتين — Argentina (+54)</option>
+            <option value="+27">جنوب أفريقيا — South Africa (+27)</option>
+            <option value="+234">نيجيريا — Nigeria (+234)</option>
+            <option value="+254">كينيا — Kenya (+254)</option>
           </select>
         </div>
         <div class="form-group">
@@ -962,12 +1011,16 @@
         <input id="forgotEmail" type="email" class="form-input" placeholder="name@example.com" oninput="updateSupportLinks()" />
       </div>
       <div class="support-list">
-        <a id="supportWhatsapp" class="support-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-          <span>WhatsApp</span>
+        <a id="supportWhatsapp" class="support-btn" href="https://wa.me/9647747184691" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp (07747184691)</span>
           <span style="color:var(--bronze-light);font-size:0.8rem;" data-i18n="sendPrepared">إرسال رسالة جاهزة</span>
         </a>
         <a id="supportTelegram" class="support-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">
           <span>Telegram</span>
+          <span style="color:var(--bronze-light);font-size:0.8rem;" data-i18n="sendPrepared">إرسال رسالة جاهزة</span>
+        </a>
+        <a id="supportInstagram" class="support-btn" href="https://www.instagram.com/hhuuss67.a?evlk=MThpeHYzemkyanZwNQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+          <span>Instagram (@hhuuss67.a)</span>
           <span style="color:var(--bronze-light);font-size:0.8rem;" data-i18n="sendPrepared">إرسال رسالة جاهزة</span>
         </a>
       </div>
@@ -998,6 +1051,9 @@
   </div>
 
   <script>
+    const WHATSAPP_SUPPORT_INTL = '9647747184691';
+    const INSTAGRAM_SUPPORT_URL = 'https://www.instagram.com/hhuuss67.a?evlk=MThpeHYzemkyanZwNQ%3D%3D&utm_source=qr';
+
     const TRANSLATIONS = {
       ar: {
         dir: 'rtl',
@@ -1100,6 +1156,20 @@
     let currentLang = 'ar';
     let isMuted = false;
     let audioCtx = null;
+    let hasAutoPlayedSound = false;
+
+    // Prevent pinch-zoom & double-tap zoom strictly on mobile browsers
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 280) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
 
     function renderTicker(text) {
       const track = document.getElementById('tickerTrack');
@@ -1161,35 +1231,161 @@
       soundIconOff.classList.toggle('hidden', !isMuted);
     }
 
-    function playAssemblySound() {
-      if (isMuted) return;
+    function getAudioCtx() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
+      if (!AudioCtx) return null;
       if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
 
-      const now = audioCtx.currentTime + 0.02;
-      const freqs = [440, 659.25, 880];
+    // Original luxury assembly sound: Sub Swell + Metallic Clicks + Bronze Chime Lock
+    function playSubSwell(ctx, now) {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(52, now);
+      osc.frequency.exponentialRampToValueAtTime(84, now + 2.4);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(140, now);
+      filter.frequency.exponentialRampToValueAtTime(320, now + 2.2);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.85);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.05);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 3.1);
+    }
+
+    function playMetallicClick(ctx, time, pitchHz, intensity = 1) {
+      const bufferSize = Math.floor(ctx.sampleRate * 0.035);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(pitchHz * 3.2, time);
+      bandpass.Q.setValueAtTime(4.5, time);
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.11 * intensity, time);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.035);
+
+      noise.connect(bandpass);
+      bandpass.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      noise.start(time);
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitchHz * 1.45, time);
+      osc.frequency.exponentialRampToValueAtTime(pitchHz * 0.72, time + 0.09);
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(0.085 * intensity, time + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.12);
+    }
+
+    function playBronzeChimeLock(ctx, time) {
+      const freqs = [440, 659.25, 880, 1318.5];
       freqs.forEach((f, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now + idx * 0.08);
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
-        gain.gain.linearRampToValueAtTime(0.05, now + idx * 0.08 + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.2);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, time + idx * 0.03);
+
+        const peak = 0.065 / (idx * 0.55 + 1);
+        gain.gain.setValueAtTime(0.0001, time + idx * 0.03);
+        gain.gain.linearRampToValueAtTime(peak, time + idx * 0.03 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + idx * 0.03 + 1.35);
+
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now + idx * 0.08);
-        osc.stop(now + idx * 0.08 + 1.25);
+        gain.connect(ctx.destination);
+
+        osc.start(time + idx * 0.03);
+        osc.stop(time + idx * 0.03 + 1.4);
       });
     }
+
+    function runAssemblyAudio(ctx) {
+      const now = ctx.currentTime + 0.02;
+      playSubSwell(ctx, now);
+      const clicks = [
+        { offset: 0.42, freq: 520, amp: 0.75 },
+        { offset: 0.88, freq: 640, amp: 0.85 },
+        { offset: 1.35, freq: 760, amp: 0.9 },
+        { offset: 1.82, freq: 880, amp: 0.95 },
+        { offset: 2.28, freq: 1020, amp: 1.0 }
+      ];
+      clicks.forEach(c => playMetallicClick(ctx, now + c.offset, c.freq, c.amp));
+      playBronzeChimeLock(ctx, now + 2.72);
+    }
+
+    function playAssemblySound(forceAutoUnlock = false) {
+      if (isMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          if (!isMuted) {
+            runAssemblyAudio(ctx);
+            hasAutoPlayedSound = true;
+          }
+        }).catch(() => {
+          if (forceAutoUnlock) hasAutoPlayedSound = false;
+        });
+        return;
+      }
+
+      runAssemblyAudio(ctx);
+      hasAutoPlayedSound = true;
+    }
+
+    function unlockAudioOnce() {
+      if (isMuted || hasAutoPlayedSound) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      ctx.resume().then(() => {
+        if (!isMuted && !hasAutoPlayedSound) {
+          runAssemblyAudio(ctx);
+          hasAutoPlayedSound = true;
+        }
+      }).catch(() => {});
+    }
+
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, unlockAudioOnce, { once: true, passive: true });
+    });
 
     soundToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       isMuted = !isMuted;
       updateSoundButtonUI();
-      if (!isMuted) playAssemblySound();
+      if (!isMuted) {
+        hasAutoPlayedSound = false;
+        playAssemblySound(true);
+      }
     });
 
     function playLogoAssembly(withSound = true) {
@@ -1198,11 +1394,14 @@
       requestAnimationFrame(() => {
         logoStage.classList.add('assembled');
         heroCopy.classList.add('visible');
-        if (withSound) playAssemblySound();
+        if (withSound) playAssemblySound(true);
       });
     }
 
-    logoStage.addEventListener('click', () => playLogoAssembly(true));
+    logoStage.addEventListener('click', () => {
+      hasAutoPlayedSound = false;
+      playLogoAssembly(true);
+    });
 
     function openModal(id) {
       closeAllModals();
@@ -1242,8 +1441,9 @@
     function updateSupportLinks() {
       const email = document.getElementById('forgotEmail').value.trim() || '---';
       const msg = encodeURIComponent(TRANSLATIONS[currentLang].supportPrefix + email);
-      document.getElementById('supportWhatsapp').href = `https://wa.me/?text=${msg}`;
+      document.getElementById('supportWhatsapp').href = `https://wa.me/${WHATSAPP_SUPPORT_INTL}?text=${msg}`;
       document.getElementById('supportTelegram').href = `https://t.me/share/url?url=&text=${msg}`;
+      document.getElementById('supportInstagram').href = INSTAGRAM_SUPPORT_URL;
     }
 
     function handleDemoSubmit(e, mode) {
@@ -1257,7 +1457,15 @@
       document.querySelectorAll('.toggle-pw').forEach(btn => { btn.innerHTML = EYE_OPEN_SVG; });
       updateSoundButtonUI();
       applyLanguage('ar');
-      setTimeout(() => playLogoAssembly(false), 120);
+      setTimeout(() => {
+        playLogoAssembly(true);
+        // Fallback auto-unlock attempt on first scroll/touch if browser blocks autoplay before gesture
+        const tryAuto = () => {
+          unlockAudioOnce();
+          window.removeEventListener('scroll', tryAuto);
+        };
+        window.addEventListener('scroll', tryAuto, { passive: true });
+      }, 120);
     });
   </script>
 </body>
