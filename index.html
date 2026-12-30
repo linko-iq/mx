@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَكسب | MAKSAB — واجهة الزائر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0B1626;
+      --bg-navy-deep: #070F1B;
+      --bg-card: rgba(15, 30, 50, 0.72);
+      --bronze: #8B5E3C;
+      --bronze-light: #C29168;
+      --bronze-dark: #3A2A1A;
+      --cream: #F3F1EA;
+      --muted: #A6B2C2;
+      --border: rgba(194, 145, 104, 0.22);
+      --glass: rgba(16, 32, 54, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(139, 94, 60, 0.16), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(58, 42, 26, 0.25), transparent 45%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-deep) 100%);
+      color: var(--cream);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ticker Bar */
+    .ticker-wrap {
+      width: 100%;
+      background: rgba(7, 15, 27, 0.92);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 20;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: tickerMove 26s linear infinite;
+      font-size: 13px;
+      color: var(--bronze-light);
+      letter-spacing: 0.2px;
+      padding-inline: 24px;
+    }
+    html[dir="ltr"] .ticker-track {
+      animation: tickerMoveLtr 26s linear infinite;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    @keyframes tickerMoveLtr {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 30;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--cream);
+    }
+    .brand-mini span.en {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--bronze-light);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s, background 0.25s;
+    }
+    .icon-btn:hover {
+      border-color: var(--bronze-light);
+      background: rgba(139, 94, 60, 0.18);
+      transform: translateY(-1px);
+    }
+    .lang-menu {
+      position: absolute;
+      top: 48px;
+      inset-inline-end: 0;
+      min-width: 155px;
+      background: rgba(11, 22, 38, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 50;
+    }
+    .lang-menu.open { display: flex; }
+    .lang-option {
+      background: transparent;
+      border: none;
+      color: var(--cream);
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-align: start;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .lang-option:hover, .lang-option.active {
+      background: rgba(139, 94, 60, 0.24);
+      color: var(--bronze-light);
+    }
+
+    /* Main Stage */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 48px;
+      text-align: center;
+    }
+    .logo-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 26px;
+    }
+    .logo-svg {
+      width: min(360px, 86vw);
+      height: auto;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    /* 3s Logo Assembly Animation */
+    .piece {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: none;
+    }
+    .assemble .p-left { animation: assembleLeft 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .assemble .p-right { animation: assembleRight 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .assemble .p-arrow { animation: assembleArrow 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .assemble .p-c1 { animation: assembleCandle 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
+    .assemble .p-c2 { animation: assembleCandle 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+    .assemble .p-c3 { animation: assembleCandle 2.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+    .assemble .p-text-ar { animation: assembleText 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+    .assemble .p-text-en { animation: assembleText 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+
+    @keyframes assembleLeft {
+      0% { opacity: 0; transform: translate(-75px, 45px) rotate(-18deg) scale(0.82); }
+      65% { opacity: 1; }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes assembleRight {
+      0% { opacity: 0; transform: translate(75px, -40px) rotate(18deg) scale(0.82); }
+      65% { opacity: 1; }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes assembleArrow {
+      0% { opacity: 0; transform: translate(-60px, 60px) scale(0.6); }
+      70% { opacity: 1; }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes assembleCandle {
+      0% { opacity: 0; transform: translateY(38px) scaleY(0.2); }
+      75% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+    @keyframes assembleText {
+      0% { opacity: 0; transform: translateY(20px); letter-spacing: 0.35em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.22em; }
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.3;
+      max-width: 680px;
+      margin-bottom: 12px;
+      color: var(--cream);
+    }
+    .hero-subtitle {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
+      color: var(--bg-navy-deep);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 10px 26px rgba(139, 94, 60, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(194, 145, 104, 0.45);
+    }
+    .btn-secondary {
+      background: var(--glass);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--bronze-light);
+      background: rgba(139, 94, 60, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      padding: 20px 24px;
+      border-top: 1px solid rgba(194, 145, 104, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    footer button:hover { color: var(--bronze-light); }
+
+    /* Modal / Auth */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 9, 17, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(16, 32, 54, 0.96), rgba(9, 18, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .field { margin-bottom: 14px; text-align: start; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 15, 27, 0.85);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--bronze-light); }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-toggle {
+      position: absolute;
+      inset-inline-end: 10px;
+      background: none;
+      border: none;
+      color: var(--bronze-light);
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .phone-row { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+    .modal-submit { width: 100%; margin-top: 8px; }
+    .modal-links {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .modal-links button {
+      background: none;
+      border: none;
+      color: var(--bronze-light);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .support-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .support-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 15, 27, 0.7);
+      font-size: 13px;
+      color: var(--cream);
+      text-align: start;
+    }
+    .status-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--bronze-light);
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-wrap" aria-label="رسالة المنصة">
+    <div class="ticker-track" id="tickerTrack">
+      <span>مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي</span>
+      <span>•</span>
+      <span>بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام</span>
+      <span>•</span>
+      <span>مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي</span>
+      <span>•</span>
+      <span>بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand-mini">
+      <span>مَكسب</span>
+      <span class="en">MAKSAB</span>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="soundBtn" type="button" title="الصوت" aria-label="تشغيل أو كتم الصوت">
+        <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="langBtn" type="button" title="اللغة" aria-label="تغيير اللغة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <button class="lang-option active" data-lang="ar">العربية</button>
+        <button class="lang-option" data-lang="en">English</button>
+        <button class="lang-option" data-lang="ku">کوردی</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="logo-stage assemble" id="logoStage">
+      <svg class="logo-svg" viewBox="0 0 560 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D2A679"/>
+            <stop offset="55%" stop-color="#8B5E3C"/>
+            <stop offset="100%" stop-color="#5E3D24"/>
+          </linearGradient>
+        </defs>
+        <path class="piece p-left" d="M28 134V34l44 48-20 20-24-26v58z" fill="url(#bronzeGrad)"/>
+        <path class="piece p-right" d="M138 134V76l-24 26-20-20 44-48v100z" fill="url(#bronzeGrad)"/>
+        <path class="piece p-arrow" d="M28 134L142 28h-24v-12h44v44h-12V36L42 142z" fill="url(#bronzeGrad)"/>
+        <rect class="piece p-c1" x="62" y="74" width="7" height="22" rx="1.5" fill="#C29168"/>
+        <rect class="piece p-c2" x="79" y="58" width="7" height="32" rx="1.5" fill="#D2A679"/>
+        <rect class="piece p-c3" x="96" y="66" width="7" height="24" rx="1.5" fill="#8B5E3C"/>
+        <text class="piece p-text-ar" x="210" y="92" fill="url(#bronzeGrad)" font-family="IBM Plex Sans Arabic, sans-serif" font-size="56" font-weight="700">مَكسب</text>
+        <text class="piece p-text-en" x="212" y="132" fill="#C29168" font-family="Inter, sans-serif" font-size="25" font-weight="600" letter-spacing="0.22em">MAKSAB</text>
+      </svg>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">انضباط يتفوق على الضجيج</h1>
+    <p class="hero-subtitle" id="heroSubtitle">
+      منصة عربية عالمية لتطوير المتداول علمياً ونفسياً وعملياً — فهم الأسواق، إدارة المخاطر، ومراجعة القرارات دون توصيات.
+    </p>
+
+    <div class="cta-group">
+      <button class="btn-primary" id="openRegisterBtn" type="button">إنشاء حساب</button>
+      <button class="btn-secondary" id="openLoginBtn" type="button">تسجيل الدخول</button>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 مَكسب | MAKSAB</span>
+    <button type="button" id="termsBtn">شروط الاستخدام</button>
+    <button type="button" id="privacyBtn">سياسة الخصوصية</button>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        ticker: 'مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي • بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام •',
+        title: 'انضباط يتفوق على الضجيج',
+        subtitle: 'منصة عربية عالمية لتطوير المتداول علمياً ونفسياً وعملياً — فهم الأسواق، إدارة المخاطر، ومراجعة القرارات دون توصيات.',
+        register: 'إنشاء حساب',
+        login: 'تسجيل الدخول',
+        terms: 'شروط الاستخدام',
+        privacy: 'سياسة الخصوصية',
+        fullName: 'الاسم الكامل',
+        email: 'البريد الإلكتروني',
+        password: 'كلمة المرور',
+        show: 'إظهار',
+        hide: 'إخفاء',
+        country: 'الدولة',
+        whatsapp: 'رقم واتساب',
+        forgot: 'نسيت كلمة المرور؟',
+        haveAccount: 'لدي حساب بالفعل',
+        needAccount: 'إنشاء حساب جديد',
+        submitLogin: 'دخول',
+        submitRegister: 'إتمام التسجيل',
+        demoNote: 'واجهة تجريبية — الربط الخلفي والمصادقة يُضافان في المرحلة القادمة.'
+      },
+      en: {
+        dir: 'ltr',
+        ticker: 'MAKSAB | مَكسب — Global Arabic Trading Education, Risk Management & Discipline • No Signals or Profit Promises — Built for Sustainable Traders •',
+        title: 'Discipline Over Noise',
+        subtitle: 'A global platform for scientific, psychological, and practical trader growth — market mastery, risk control, and journaled execution.',
+        register: 'Create Account',
+        login: 'Sign In',
+        terms: 'Terms of Use',
+        privacy: 'Privacy Policy',
+        fullName: 'Full Name',
+        email: 'Email Address',
+        password: 'Password',
+        show: 'Show',
+        hide: 'Hide',
+        country: 'Country',
+        whatsapp: 'WhatsApp Number',
+        forgot: 'Forgot password?',
+        haveAccount: 'Already have an account',
+        needAccount: 'Create new account',
+        submitLogin: 'Sign In',
+        submitRegister: 'Register',
+        demoNote: 'Interface preview — backend authentication will be connected in the next phase.'
+      },
+      ku: {
+        dir: 'rtl',
+        ticker: 'مَكسب | MAKSAB — سەکۆی جیهانی عەرەبی بۆ فێربوونی بازرگانی، بەڕێوەبردنی مەترسی و دیسپلین • بێ ڕاسپاردە و بەڵێنی قازانج •',
+        title: 'دیسپلین لە پێش دەنگەدەنگەوەیە',
+        subtitle: 'سەکۆیەک بۆ پەرەپێدانی زانستی و دەروونی و کرداری بازرگانان — تێگەیشتن لە بازاڕ و پێداچوونەوەی بڕیارەکان.',
+        register: 'دروستکردنی هەژمار',
+        login: 'چوونە ژوورەوە',
+        terms: 'مەرجەکانی بەکارهێنان',
+        privacy: 'سیاسەتی تایبەتمەندی',
+        fullName: 'ناوی تەواو',
+        email: 'ئیمەیڵ',
+        password: 'وشەی نهێنی',
+        show: 'پیشانبدە',
+        hide: 'بشارەوە',
+        country: 'وڵات',
+        whatsapp: 'ژمارەی وەتساپ',
+        forgot: 'وشەی نهێنیت لەبیرچووە؟',
+        haveAccount: 'هەژمارم هەیە',
+        needAccount: 'هەژمارێکی نوێ دروست بکە',
+        submitLogin: 'چوونە ژوورەوە',
+        submitRegister: 'تۆمارکردن',
+        demoNote: 'ڕووکاری تاقیکاری — بەستنەوەی سێرڤەر لە قۆناغی داهاتوودا دەبێت.'
+      }
+    };
+
+    let currentLang = 'ar';
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playAssemblySound() {
+      if (!soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const pad = audioCtx.createOscillator();
+        const padGain = audioCtx.createGain();
+        pad.type = 'sine';
+        pad.frequency.setValueAtTime(92, now);
+        pad.frequency.exponentialRampToValueAtTime(148, now + 2.6);
+        padGain.gain.setValueAtTime(0.0001, now);
+        padGain.gain.linearRampToValueAtTime(0.045, now + 0.8);
+        padGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+        pad.connect(padGain).connect(audioCtx.destination);
+        pad.start(now);
+        pad.stop(now + 3.05);
+
+        [0.18, 0.45, 0.78, 1.15, 1.55].forEach((offset, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(360 + i * 75, now + offset);
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.03, now + offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.16);
+        });
+
+        const chime = audioCtx.createOscillator();
+        const chimeGain = audioCtx.createGain();
+        chime.type = 'sine';
+        chime.frequency.setValueAtTime(528, now + 2.55);
+        chimeGain.gain.setValueAtTime(0.0001, now + 2.55);
+        chimeGain.gain.linearRampToValueAtTime(0.055, now + 2.62);
+        chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+        chime.connect(chimeGain).connect(audioCtx.destination);
+        chime.start(now + 2.55);
+        chime.stop(now + 3.45);
+      } catch (_) {}
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const d = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('tickerTrack').innerHTML =
+        `<span>${d.ticker}</span><span>${d.ticker}</span>`;
+      document.getElementById('heroTitle').textContent = d.title;
+      document.getElementById('heroSubtitle').textContent = d.subtitle;
+      document.getElementById('openRegisterBtn').textContent = d.register;
+      document.getElementById('openLoginBtn').textContent = d.login;
+      document.getElementById('termsBtn').textContent = d.terms;
+      document.getElementById('privacyBtn').textContent = d.privacy;
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    langBtn.addEventListener('click', () => langMenu.classList.toggle('open'));
+    document.addEventListener('click', (e) => {
+      if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+        langMenu.classList.remove('open');
+      }
+    });
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.dataset.lang);
+        langMenu.classList.remove('open');
+      });
+    });
+
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.style.opacity = soundEnabled ? '1' : '0.4';
+      if (soundEnabled) playAssemblySound();
+    });
+
+    const logoStage = document.getElementById('logoStage');
+    logoStage.addEventListener('click', () => {
+      logoStage.classList.remove('assemble');
+      void logoStage.offsetWidth;
+      logoStage.classList.add('assemble');
+      playAssemblySound();
+    });
+
+    window.addEventListener('pointerdown', function once() {
+      playAssemblySound();
+      window.removeEventListener('pointerdown', once);
+    }, { passive: true });
+
+    const backdrop = document.getElementById('modalBackdrop');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(html) {
+      modalBody.innerHTML = html;
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+
+    function bindPasswordToggle() {
+      const btn = modalBody.querySelector('.pass-toggle');
+      const inp = modalBody.querySelector('input[type="password"], input[data-pass]');
+      if (!btn || !inp) return;
+      const d = i18n[currentLang];
+      btn.addEventListener('click', () => {
+        const isHidden = inp.type === 'password';
+        inp.type = isHidden ? 'text' : 'password';
+        btn.textContent = isHidden ? d.hide : d.show;
+      });
+    }
+
+    function renderLogin() {
+      const d = i18n[currentLang];
+      openModal(`
+        <div class="modal-title">${d.login}</div>
+        <div class="modal-sub">MAKSAB</div>
+        <form id="authForm">
+          <div class="field">
+            <label>${d.email}</label>
+            <input type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label>${d.password}</label>
+            <div class="pass-wrap">
+              <input type="password" data-pass required />
+              <button type="button" class="pass-toggle">${d.show}</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary modal-submit">${d.submitLogin}</button>
+        </form>
+        <div class="modal-links">
+          <button type="button" id="toForgot">${d.forgot}</button>
+          <button type="button" id="toRegister">${d.needAccount}</button>
+        </div>
+        <div class="status-note" id="authNote"></div>
+      `);
+      bindPasswordToggle();
+      document.getElementById('toRegister').onclick = renderRegister;
+      document.getElementById('toForgot').onclick = renderForgot;
+      document.getElementById('authForm').onsubmit = (e) => {
+        e.preventDefault();
+        document.getElementById('authNote').textContent = d.demoNote;
+      };
+    }
+
+    function renderRegister() {
+      const d = i18n[currentLang];
+      openModal(`
+        <div class="modal-title">${d.register}</div>
+        <div class="modal-sub">MAKSAB</div>
+        <form id="authForm">
+          <div class="field">
+            <label>${d.fullName}</label>
+            <input type="text" required />
+          </div>
+          <div class="field">
+            <label>${d.email}</label>
+            <input type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label>${d.password}</label>
+            <div class="pass-wrap">
+              <input type="password" data-pass required minlength="8" />
+              <button type="button" class="pass-toggle">${d.show}</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>${d.country}</label>
+            <select id="countrySelect">
+              <option value="+964" selected>العراق / Iraq (+964)</option>
+              <option value="+966">السعودية / Saudi Arabia (+966)</option>
+              <option value="+971">الإمارات / UAE (+971)</option>
+              <option value="+20">مصر / Egypt (+20)</option>
+              <option value="+962">الأردن / Jordan (+962)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>${d.whatsapp}</label>
+            <div class="phone-row">
+              <input type="text" id="dialCode" value="+964" readonly />
+              <input type="tel" required placeholder="7700000000" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary modal-submit">${d.submitRegister}</button>
+        </form>
+        <div class="modal-links">
+          <span></span>
+          <button type="button" id="toLogin">${d.haveAccount}</button>
+        </div>
+        <div class="status-note" id="authNote"></div>
+      `);
+      bindPasswordToggle();
+      const countrySel = document.getElementById('countrySelect');
+      const dialInp = document.getElementById('dialCode');
+      countrySel.addEventListener('change', () => { dialInp.value = countrySel.value; });
+      document.getElementById('toLogin').onclick = renderLogin;
+      document.getElementById('authForm').onsubmit = (e) => {
+        e.preventDefault();
+        document.getElementById('authNote').textContent = d.demoNote;
+      };
+    }
+
+    function renderForgot() {
+      const d = i18n[currentLang];
+      openModal(`
+        <div class="modal-title">${d.forgot}</div>
+        <div class="modal-sub">MAKSAB</div>
+        <div class="field">
+          <label>${d.email}</label>
+          <input type="email" id="resetEmail" placeholder="name@example.com" />
+        </div>
+        <div class="support-box">
+          <div class="support-item">WhatsApp — الدعم الرسمي</div>
+          <div class="support-item">Instagram — الدعم الرسمي</div>
+          <div class="support-item">Telegram — الدعم الرسمي</div>
+        </div>
+        <div class="modal-links">
+          <span></span>
+          <button type="button" id="backLogin">${d.login}</button>
+        </div>
+      `);
+      document.getElementById('backLogin').onclick = renderLogin;
+    }
+
+    document.getElementById('openLoginBtn').addEventListener('click', renderLogin);
+    document.getElementById('openRegisterBtn').addEventListener('click', renderRegister);
+    document.getElementById('termsBtn').addEventListener('click', () => {
+      openModal(`<div class="modal-title">${i18n[currentLang].terms}</div><div class="modal-sub">مَكسب | MAKSAB</div><p style="font-size:14px;line-height:1.8;color:var(--muted);">منصة تعليمية وتطويرية للمتداولين ولا تقدم توصيات مالية أو وعوداً بالأرباح.</p>`);
+    });
+    document.getElementById('privacyBtn').addEventListener('click', () => {
+      openModal(`<div class="modal-title">${i18n[currentLang].privacy}</div><div class="modal-sub">مَكسب | MAKSAB</div><p style="font-size:14px;line-height:1.8;color:var(--muted);">نحترم خصوصية بيانات الأعضاء ولا نعرض كلمات المرور بأي شكل.</p>`);
+    });
+
+    applyLang('ar');
+  </script>
+</body>
+</html>
