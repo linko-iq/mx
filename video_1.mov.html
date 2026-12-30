@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مَكسب | MAKSAB — كورس التعديل والمونتاج | المحاضرة 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0B1626;
+      --bg-navy-deep: #070F1B;
+      --bg-surface: #0F1E33;
+      --bg-surface-hover: #152842;
+      --bronze: #8B5E3C;
+      --bronze-light: #C29168;
+      --bronze-bright: #D6A980;
+      --text-primary: #F3F1EA;
+      --text-secondary: #9BA5B4;
+      --text-muted: #6E7B8E;
+      --border: rgba(194, 145, 104, 0.18);
+      --border-strong: rgba(194, 145, 104, 0.42);
+      --yt-red: #FF0033;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100%;
+      background-color: var(--bg-navy-deep);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font-family: inherit; color: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: rgba(7, 15, 27, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
+      display: grid;
+      place-items: center;
+      color: #0B1626;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-text strong { font-size: 1rem; font-weight: 700; color: var(--bronze-bright); }
+    .brand-text span { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.12em; }
+
+    .course-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(139, 94, 60, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--bronze-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Main Layout (YouTube-style watch page) */
+    .watch-layout {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Player Wrapper */
+    .player-card {
+      background: #000;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+
+    /* Custom subtle YouTube-like overlay controls */
+    .yt-controls {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 28px 14px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 5;
+    }
+
+    .player-card:hover .yt-controls,
+    .player-card.paused .yt-controls,
+    .yt-controls.show {
+      opacity: 1;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      direction: ltr;
+    }
+    .progress-wrap:hover { height: 7px; }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--yt-red);
+      border-radius: 999px;
+      position: relative;
+    }
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--yt-red);
+      box-shadow: 0 0 8px rgba(255, 0, 51, 0.7);
+    }
+
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      direction: ltr;
+    }
+    .ctrl-left, .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .time-text {
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-play {
+      position: absolute;
+      width: 68px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 0, 51, 0.92);
+      border: none;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      z-index: 4;
+    }
+    .big-play:hover { transform: scale(1.06); }
+    .player-card.playing .big-play { opacity: 0; pointer-events: none; }
+
+    /* Video Info */
+    .video-meta {
+      margin-top: 16px;
+    }
+    .video-title {
+      font-size: clamp(1.18rem, 2.2vw, 1.48rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .channel-bar {
+      margin-top: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .channel-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .channel-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
+      color: #0B1626;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .channel-name { font-size: 0.96rem; font-weight: 700; }
+    .channel-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .action-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
+      color: #0B1626;
+      border-color: transparent;
+    }
+    .action-btn.liked { color: var(--bronze-bright); border-color: var(--bronze-light); background: rgba(139, 94, 60, 0.22); }
+
+    /* Description & Notes Box */
+    .desc-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      line-height: 1.75;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .desc-stats {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    /* Timeline Breakdown */
+    .chapters-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .chapter-chip {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 15, 27, 0.7);
+      border: 1px solid var(--border);
+      text-align: start;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .chapter-chip:hover {
+      border-color: var(--bronze-light);
+      background: rgba(139, 94, 60, 0.14);
+    }
+    .chapter-time {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--bronze-bright);
+      background: rgba(139, 94, 60, 0.22);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+      direction: ltr;
+    }
+    .chapter-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Sidebar Playlist */
+    .playlist {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .playlist-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 15, 27, 0.55);
+    }
+    .playlist-header h2 { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .playlist-header p { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+    .playlist-items {
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      gap: 6px;
+    }
+
+    .lesson-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lesson-item:hover { background: var(--bg-surface-hover); }
+    .lesson-item.active {
+      background: rgba(139, 94, 60, 0.16);
+      border-color: var(--border-strong);
+    }
+
+    .lesson-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #102138, #1d324d);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--bronze-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      position: relative;
+    }
+    .lesson-dur {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      direction: ltr;
+    }
+    .lesson-title { font-size: 0.84rem; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+    .lesson-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+
+    .done-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      color: var(--bronze-bright);
+      background: rgba(139, 94, 60, 0.2);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 980px) {
+      .watch-layout { grid-template-columns: 1fr; padding: 14px; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <div class="brand-badge">M</div>
+      <div class="brand-text">
+        <strong>مَكسب</strong>
+        <span>MAKSAB ACADEMY</span>
+      </div>
+    </a>
+    <span class="course-pill">كورس التعديل والمونتاج • الدرس 01</span>
+  </header>
+
+  <main class="watch-layout">
+    <!-- Left / Main Video Column -->
+    <section>
+      <div class="player-card paused" id="playerCard">
+        <video id="lectureVideo" src="video_1.mov" playsinline preload="metadata"></video>
+
+        <button class="big-play" id="bigPlayBtn" aria-label="Play Video">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+
+        <div class="yt-controls" id="ytControls">
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <div class="ctrl-row">
+            <div class="ctrl-left">
+              <button class="ctrl-btn" id="playPauseBtn" aria-label="Play/Pause">
+                <svg id="iconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg id="iconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button class="ctrl-btn" id="muteBtn" aria-label="Mute">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <span class="time-text"><span id="curTime">0:00</span> / <span id="totTime">0:12</span></span>
+            </div>
+
+            <div class="ctrl-right">
+              <button class="ctrl-btn" id="speedBtn" title="Speed">1x</button>
+              <button class="ctrl-btn" id="fsBtn" aria-label="Fullscreen">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-meta">
+        <h1 class="video-title">المحاضرة الأولى: تطبيق عملي على الإيقاع والانتقالات السريعة (Speed Ramp & Cuts)</h1>
+
+        <div class="channel-bar">
+          <div class="channel-info">
+            <div class="channel-avatar">M</div>
+            <div>
+              <div class="channel-name">أكاديمية مَكسب | MAKSAB</div>
+              <div class="channel-sub">كورس التعديل الاحترافي • 4 محاضرات</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="action-btn" id="likeBtn" onclick="toggleLike()">
+              <span>👍</span> <span id="likeCount">أعجبني (124)</span>
+            </button>
+            <button class="action-btn primary" id="completeBtn" onclick="markComplete()">
+              <span>✓</span> <span id="completeText">إتمام المحاضرة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="desc-box">
+          <div class="desc-stats">12 ثانية • مثال تطبيقي مباشر • جاهز للمراجعة والتكرار</div>
+          <p>
+            في هذه المحاضرة القصيرة نستعرض مثالاً عملياً على تزامن القطعات البصرية مع الإيقاع الموسيقي (Beat Sync)، والانتقال السلس بين اللقطة الافتتاحية، والمشهد الخارجي، ولقطة الشارت (Trading Screen)، ثم اللقطة الختامية. اضغط على أي فصل زمني بالأسفل للانتقال المباشر داخل الفيديو:
+          </p>
+
+          <div class="chapters-grid">
+            <button class="chapter-chip" onclick="seekTo(0)">
+              <span class="chapter-time">00:00</span>
+              <span class="chapter-label">الانترو البصري (Group → Cut)</span>
+            </button>
+            <button class="chapter-chip" onclick="seekTo(4)">
+              <span class="chapter-time">00:04</span>
+              <span class="chapter-label">الانتقال إلى لقطة ME / BRO</span>
+            </button>
+            <button class="chapter-chip" onclick="seekTo(6)">
+              <span class="chapter-time">00:06</span>
+              <span class="chapter-label">المشهد الخارجي + الـ Motion</span>
+            </button>
+            <button class="chapter-chip" onclick="seekTo(8)">
+              <span class="chapter-time">00:08</span>
+              <span class="chapter-label">لقطة الشارت والختام السريع</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Course Playlist Sidebar -->
+    <aside class="playlist">
+      <div class="playlist-header">
+        <h2>محتوى كورس التعديل</h2>
+        <p>1 من 4 محاضرات • المحاضرة الحالية قيد التشغيل</p>
+      </div>
+      <div class="playlist-items">
+        <div class="lesson-item active" onclick="seekTo(0)">
+          <div class="lesson-thumb">
+            <span>▶ تشغيل</span>
+            <span class="lesson-dur">0:12</span>
+          </div>
+          <div>
+            <div class="lesson-title">01. تطبيق عملي: الإيقاع والانتقالات</div>
+            <div class="lesson-sub">video_1.mov • مرفق مباشر</div>
+            <span class="done-badge" id="playlistStatus">المحاضرة الحالية</span>
+          </div>
+        </div>
+
+        <div class="lesson-item">
+          <div class="lesson-thumb">
+            <span>02</span>
+            <span class="lesson-dur">08:45</span>
+          </div>
+          <div>
+            <div class="lesson-title">02. ضبط الـ Beat Sync والمؤثرات الصوتية</div>
+            <div class="lesson-sub">الدرس القادم • قريباً</div>
+          </div>
+        </div>
+
+        <div class="lesson-item">
+          <div class="lesson-thumb">
+            <span>03</span>
+            <span class="lesson-dur">11:20</span>
+          </div>
+          <div>
+            <div class="lesson-title">03. تصحيح الألوان والـ Motion Blur</div>
+            <div class="lesson-sub">الدرس الثالث • قريباً</div>
+          </div>
+        </div>
+
+        <div class="lesson-item">
+          <div class="lesson-thumb">
+            <span>04</span>
+            <span class="lesson-dur">06:30</span>
+          </div>
+          <div>
+            <div class="lesson-title">04. التصدير بجودة عالية للـ Reels واليوتيوب</div>
+            <div class="lesson-sub">الدرس الختامي • قريباً</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const video = document.getElementById('lectureVideo');
+    const card = document.getElementById('playerCard');
+    const bigPlayBtn = document.getElementById('bigPlayBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const muteBtn = document.getElementById('muteBtn');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+    const curTime = document.getElementById('curTime');
+    const totTime = document.getElementById('totTime');
+    const speedBtn = document.getElementById('speedBtn');
+    const fsBtn = document.getElementById('fsBtn');
+
+    const speeds = [1, 1.25, 1.5, 2, 0.5];
+    let speedIdx = 0;
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function togglePlay() {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    }
+
+    bigPlayBtn.addEventListener('click', togglePlay);
+    playPauseBtn.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+
+    video.addEventListener('play', () => {
+      card.classList.add('playing');
+      card.classList.remove('paused');
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'block';
+    });
+
+    video.addEventListener('pause', () => {
+      card.classList.remove('playing');
+      card.classList.add('paused');
+      iconPlay.style.display = 'block';
+      iconPause.style.display = 'none';
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+      totTime.textContent = fmt(video.duration);
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const pct = video.duration ? (video.currentTime / video.duration) * 100 : 0;
+      progressBar.style.width = pct + '%';
+      curTime.textContent = fmt(video.currentTime);
+    });
+
+    progressWrap.addEventListener('click', (e) => {
+      const rect = progressWrap.getBoundingClientRect();
+      const pos = (e.clientX - rect.left) / rect.width;
+      if (video.duration) video.currentTime = Math.max(0, Math.min(1, pos)) * video.duration;
+    });
+
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.style.opacity = video.muted ? '0.45' : '1';
+    });
+
+    speedBtn.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      video.playbackRate = speeds[speedIdx];
+      speedBtn.textContent = speeds[speedIdx] + 'x';
+    });
+
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (card.requestFullscreen) {
+        card.requestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    });
+
+    function seekTo(seconds) {
+      video.currentTime = seconds;
+      video.play().catch(() => {});
+    }
+
+    let liked = false;
+    function toggleLike() {
+      liked = !liked;
+      const btn = document.getElementById('likeBtn');
+      const count = document.getElementById('likeCount');
+      btn.classList.toggle('liked', liked);
+      count.textContent = liked ? 'أعجبني (125)' : 'أعجبني (124)';
+    }
+
+    function markComplete() {
+      document.getElementById('completeText').textContent = 'تم الإتمام ✓';
+      document.getElementById('playlistStatus').textContent = 'مكتملة ✓';
+    }
+  </script>
+</body>
+</html>
