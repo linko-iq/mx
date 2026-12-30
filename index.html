@@ -2,820 +2,1263 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مَكسب | MAKSAB — واجهة الزائر</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مَكسب | MAKSAB — منصة تعليم التداول والانضباط النفسي</title>
+
+  <!-- Google Fonts: IBM Plex Sans Arabic & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    /* =========================================================
+       MAKSAB DESIGN SYSTEM (Luxury + Technology)
+       Deep Navy & Walnut Copper Bronze — Zero Yellow Gold
+       ========================================================= */
     :root {
       --bg-navy: #0B1626;
       --bg-navy-deep: #070F1B;
-      --bg-card: rgba(15, 30, 50, 0.72);
+      --bg-card: rgba(15, 30, 51, 0.78);
+      --bg-input: rgba(7, 15, 27, 0.72);
+
       --bronze: #8B5E3C;
       --bronze-light: #C29168;
+      --bronze-bright: #D6A980;
       --bronze-dark: #3A2A1A;
-      --cream: #F3F1EA;
-      --muted: #A6B2C2;
-      --border: rgba(194, 145, 104, 0.22);
-      --glass: rgba(16, 32, 54, 0.65);
+
+      --text-primary: #F3F1EA;
+      --text-secondary: #9BA5B4;
+      --text-muted: #6E7B8E;
+
+      --border-subtle: rgba(194, 145, 104, 0.20);
+      --border-strong: rgba(194, 145, 104, 0.42);
+
+      --shadow-soft: 0 20px 60px rgba(3, 8, 16, 0.65);
+      --shadow-btn: 0 10px 28px rgba(139, 94, 60, 0.28);
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --ease-out-lux: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="en"] body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    }
 
     body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(139, 94, 60, 0.16), transparent 48%),
-        radial-gradient(circle at 15% 85%, rgba(58, 42, 26, 0.25), transparent 45%),
-        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-navy-deep) 100%);
-      color: var(--cream);
-      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      position: relative;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      min-height: 100dvh;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(139, 94, 60, 0.11) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, rgba(11, 22, 38, 0) 35%, rgba(4, 9, 17, 0.86) 100%),
+        linear-gradient(rgba(194, 145, 104, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(194, 145, 104, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+      background-position: center, center, center, center;
     }
 
-    /* Ticker Bar */
-    .ticker-wrap {
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================
+       1. TOP ANIMATED TICKER BAR
+       ========================================================= */
+    .ticker-bar {
+      position: relative;
       width: 100%;
-      background: rgba(7, 15, 27, 0.92);
-      border-bottom: 1px solid var(--border);
+      height: 36px;
+      background: linear-gradient(90deg, rgba(7, 15, 27, 0.96), rgba(20, 34, 54, 0.92), rgba(7, 15, 27, 0.96));
+      border-bottom: 1px solid var(--border-subtle);
       overflow: hidden;
-      height: 38px;
       display: flex;
       align-items: center;
-      position: relative;
-      z-index: 20;
+      z-index: 30;
+      flex-shrink: 0;
     }
+
     .ticker-track {
       display: flex;
-      gap: 48px;
+      width: max-content;
       white-space: nowrap;
-      animation: tickerMove 26s linear infinite;
-      font-size: 13px;
+      will-change: transform;
+      animation: ticker-ltr 38s linear infinite;
+    }
+
+    html[dir="rtl"] .ticker-track {
+      animation: ticker-rtl 38s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding-inline-end: 48px;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--bronze-light);
-      letter-spacing: 0.2px;
-      padding-inline: 24px;
+      letter-spacing: 0.01em;
     }
-    html[dir="ltr"] .ticker-track {
-      animation: tickerMoveLtr 26s linear infinite;
+
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--bronze);
+      box-shadow: 0 0 8px rgba(194, 145, 104, 0.65);
+      display: inline-block;
     }
-    @keyframes tickerMove {
+
+    @keyframes ticker-rtl {
       0% { transform: translateX(0); }
       100% { transform: translateX(50%); }
     }
-    @keyframes tickerMoveLtr {
+    @keyframes ticker-ltr {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Header */
-    header {
+    /* =========================================================
+       2. MINIMAL HEADER
+       ========================================================= */
+    .header {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 18px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
-      z-index: 30;
+      z-index: 25;
+      flex-shrink: 0;
     }
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+
+    .header-mark {
+      font-size: 0.78rem;
       font-weight: 600;
-      font-size: 15px;
-      color: var(--cream);
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      direction: ltr;
+      user-select: none;
     }
-    .brand-mini span.en {
-      font-family: 'Inter', sans-serif;
-      letter-spacing: 0.18em;
-      font-size: 12px;
-      color: var(--bronze-light);
-    }
+
     .header-controls {
       display: flex;
       align-items: center;
       gap: 10px;
-      position: relative;
-    }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      color: var(--cream);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: border-color 0.25s, transform 0.2s, background 0.25s;
-    }
-    .icon-btn:hover {
-      border-color: var(--bronze-light);
-      background: rgba(139, 94, 60, 0.18);
-      transform: translateY(-1px);
-    }
-    .lang-menu {
-      position: absolute;
-      top: 48px;
-      inset-inline-end: 0;
-      min-width: 155px;
-      background: rgba(11, 22, 38, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-      display: none;
-      flex-direction: column;
-      gap: 2px;
-      z-index: 50;
-    }
-    .lang-menu.open { display: flex; }
-    .lang-option {
-      background: transparent;
-      border: none;
-      color: var(--cream);
-      padding: 9px 12px;
-      border-radius: 10px;
-      text-align: start;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 14px;
-      transition: background 0.2s;
-    }
-    .lang-option:hover, .lang-option.active {
-      background: rgba(139, 94, 60, 0.24);
-      color: var(--bronze-light);
     }
 
-    /* Main Stage */
-    main {
+    .icon-btn, .globe-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(15, 30, 51, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      color: var(--bronze-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-btn:hover,
+    .icon-btn[aria-expanded="true"],
+    .globe-btn:hover,
+    .globe-btn[aria-expanded="true"] {
+      border-color: var(--border-strong);
+      background: rgba(139, 94, 60, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.muted {
+      opacity: 0.62;
+      color: var(--text-muted);
+    }
+
+    .lang-wrapper {
+      position: relative;
+    }
+
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      inset-inline-end: 0;
+      min-width: 162px;
+      background: rgba(11, 22, 38, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      padding: 6px;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-out-lux), transform 0.22s var(--ease-out-lux);
+    }
+
+    .lang-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .lang-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-option:hover {
+      background: rgba(194, 145, 104, 0.12);
+      color: var(--text-primary);
+    }
+
+    .lang-option.active {
+      background: rgba(139, 94, 60, 0.22);
+      color: var(--bronze-bright);
+    }
+
+    .lang-option .check-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bronze-light);
+      opacity: 0;
+    }
+    .lang-option.active .check-dot {
+      opacity: 1;
+    }
+
+    /* =========================================================
+       3. CENTER HERO & 3-SECOND PIECE-ASSEMBLY LOGO ANIMATION
+       ========================================================= */
+    .hero {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px 48px;
       text-align: center;
+      padding: 20px 24px 40px;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
     }
+
     .logo-stage {
-      display: flex;
+      position: relative;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
       cursor: pointer;
       margin-bottom: 26px;
-    }
-    .logo-svg {
-      width: min(360px, 86vw);
-      height: auto;
-      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+      padding: 12px 18px;
+      border-radius: var(--radius-lg);
+      transition: transform 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* 3s Logo Assembly Animation */
-    .piece {
-      opacity: 0;
+    .logo-stage:hover {
+      transform: scale(1.015);
+    }
+
+    .logo-svg {
+      width: clamp(290px, 76vw, 480px);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.45));
+    }
+
+    .logo-piece {
       transform-box: fill-box;
       transform-origin: center;
-      transition: none;
+      transition:
+        transform 3s var(--ease-out-lux),
+        opacity 2.4s var(--ease-out-lux);
+      opacity: 0;
+      will-change: transform, opacity;
     }
-    .assemble .p-left { animation: assembleLeft 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .assemble .p-right { animation: assembleRight 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .assemble .p-arrow { animation: assembleArrow 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .assemble .p-c1 { animation: assembleCandle 2.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards; }
-    .assemble .p-c2 { animation: assembleCandle 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
-    .assemble .p-c3 { animation: assembleCandle 2.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
-    .assemble .p-text-ar { animation: assembleText 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
-    .assemble .p-text-en { animation: assembleText 3.0s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
 
-    @keyframes assembleLeft {
-      0% { opacity: 0; transform: translate(-75px, 45px) rotate(-18deg) scale(0.82); }
-      65% { opacity: 1; }
-      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    .logo-stage.assembled .logo-piece {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      opacity: 1;
     }
-    @keyframes assembleRight {
-      0% { opacity: 0; transform: translate(75px, -40px) rotate(18deg) scale(0.82); }
-      65% { opacity: 1; }
-      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+
+    .p-left-pillar   { transform: translate3d(-115px, 68px, 0) rotate(-32deg) scale(0.86); transition-delay: 0.05s; }
+    .p-inner-diag    { transform: translate3d(-45px, -85px, 0) rotate(26deg) scale(0.82); transition-delay: 0.16s; }
+    .p-right-pillar  { transform: translate3d(90px, 82px, 0) rotate(28deg) scale(0.85); transition-delay: 0.12s; }
+    .p-arrow-shaft   { transform: translate3d(-92px, 95px, 0) rotate(-18deg) scale(0.75); transition-delay: 0.28s; }
+    .p-arrow-head    { transform: translate3d(78px, -74px, 0) rotate(40deg) scale(0.7); transition-delay: 0.36s; }
+    .p-candle-1      { transform: translate3d(-26px, -96px, 0) rotate(-20deg) scale(0.6); transition-delay: 0.44s; }
+    .p-candle-2      { transform: translate3d(8px, -110px, 0) rotate(14deg) scale(0.6); transition-delay: 0.52s; }
+    .p-candle-3      { transform: translate3d(42px, -90px, 0) rotate(24deg) scale(0.6); transition-delay: 0.6s; }
+    .p-text-ar       { transform: translate3d(72px, -24px, 0) rotate(-4deg) scale(0.92); transition-delay: 0.34s; }
+    .p-text-en       { transform: translate3d(58px, 46px, 0) scale(0.94); transition-delay: 0.48s; }
+
+    .hero-copy {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s var(--ease-out-lux) 0.55s, transform 1s var(--ease-out-lux) 0.55s;
     }
-    @keyframes assembleArrow {
-      0% { opacity: 0; transform: translate(-60px, 60px) scale(0.6); }
-      70% { opacity: 1; }
-      100% { opacity: 1; transform: translate(0, 0) scale(1); }
-    }
-    @keyframes assembleCandle {
-      0% { opacity: 0; transform: translateY(38px) scaleY(0.2); }
-      75% { opacity: 1; }
-      100% { opacity: 1; transform: translateY(0) scaleY(1); }
-    }
-    @keyframes assembleText {
-      0% { opacity: 0; transform: translateY(20px); letter-spacing: 0.35em; }
-      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.22em; }
+    .hero-copy.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .hero-title {
-      font-size: clamp(24px, 4.2vw, 38px);
+      font-size: clamp(1.55rem, 3.8vw, 2.35rem);
       font-weight: 700;
-      line-height: 1.3;
-      max-width: 680px;
-      margin-bottom: 12px;
-      color: var(--cream);
+      line-height: 1.35;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
     }
+
     .hero-subtitle {
-      font-size: clamp(15px, 2.2vw, 18px);
-      color: var(--muted);
-      max-width: 580px;
+      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+      font-weight: 400;
       line-height: 1.7;
-      margin-bottom: 32px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 32px;
     }
 
     .cta-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      align-items: center;
       justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      width: 100%;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--bronze-light), var(--bronze));
-      color: var(--bg-navy-deep);
-      border: none;
-      padding: 14px 30px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.25s;
-      box-shadow: 0 10px 26px rgba(139, 94, 60, 0.35);
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(194, 145, 104, 0.45);
-    }
-    .btn-secondary {
-      background: var(--glass);
-      color: var(--cream);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      padding: 14px 30px;
-      border-radius: 14px;
-      font-family: inherit;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 190px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
       font-weight: 600;
-      font-size: 15px;
       cursor: pointer;
-      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+      border: 1px solid transparent;
+      transition: transform 0.24s var(--ease-out-lux), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease, filter 0.24s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bronze-light) 0%, var(--bronze) 100%);
+      color: #0B1626;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(139, 94, 60, 0.36);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 30, 51, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
     .btn-secondary:hover {
+      background: rgba(139, 94, 60, 0.14);
       border-color: var(--bronze-light);
-      background: rgba(139, 94, 60, 0.16);
       transform: translateY(-2px);
     }
 
-    /* Footer */
-    footer {
+    .btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* =========================================================
+       4. FOOTER
+       ========================================================= */
+    .footer {
       width: 100%;
-      padding: 20px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 24px 22px;
       border-top: 1px solid rgba(194, 145, 104, 0.12);
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
       align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: var(--muted);
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
     }
-    footer button {
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-link {
       background: none;
       border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      transition: color 0.2s ease;
+      padding: 2px 0;
     }
-    footer button:hover { color: var(--bronze-light); }
 
-    /* Modal / Auth */
-    .modal-backdrop {
+    .footer-link:hover {
+      color: var(--bronze-light);
+    }
+
+    /* =========================================================
+       5. GLASSMORPHISM MODALS
+       ========================================================= */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 9, 17, 0.78);
+      background: rgba(5, 11, 20, 0.78);
       backdrop-filter: blur(8px);
-      display: none;
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      padding: 18px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     .modal-card {
       width: 100%;
-      max-width: 440px;
-      background: linear-gradient(160deg, rgba(16, 32, 54, 0.96), rgba(9, 18, 32, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 22px;
+      max-width: 450px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: rgba(13, 25, 43, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
       padding: 28px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      position: relative;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s var(--ease-out-lux);
     }
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      inset-inline-end: 18px;
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .close-btn {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--cream);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-size: 18px;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
-    .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
-    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-    .field { margin-bottom: 14px; text-align: start; }
-    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .field input, .field select {
+
+    .close-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: rgba(139, 94, 60, 0.16);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: start;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
       width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(7, 15, 27, 0.85);
-      color: var(--cream);
-      font-family: inherit;
-      font-size: 14px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .field input:focus, .field select:focus { border-color: var(--bronze-light); }
-    .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-toggle {
+
+    .form-input::placeholder { color: var(--text-muted); }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--bronze-light);
+      box-shadow: 0 0 0 3px rgba(194, 145, 104, 0.15);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-input { padding-inline-end: 42px; }
+
+    .toggle-pw {
       position: absolute;
       inset-inline-end: 10px;
       background: none;
       border: none;
-      color: var(--bronze-light);
+      color: var(--text-muted);
       cursor: pointer;
-      font-size: 12px;
-      font-family: inherit;
+      display: inline-flex;
+      padding: 4px;
+      transition: color 0.2s ease;
     }
-    .phone-row { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
-    .modal-submit { width: 100%; margin-top: 8px; }
-    .modal-links {
-      margin-top: 14px;
+
+    .toggle-pw:hover { color: var(--bronze-light); }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .dial-input {
+      text-align: center;
+      font-weight: 600;
+      color: var(--bronze-light);
+      background: rgba(58, 42, 26, 0.28);
+    }
+
+    .form-aux-row {
       display: flex;
-      justify-content: space-between;
-      font-size: 13px;
+      align-items: center;
+      justify-content: flex-end;
+      margin: -4px 0 18px;
     }
-    .modal-links button {
+
+    .link-btn {
       background: none;
       border: none;
       color: var(--bronze-light);
+      font-size: 0.83rem;
+      font-weight: 500;
       cursor: pointer;
-      font-family: inherit;
+      transition: color 0.2s ease;
     }
-    .support-box {
+
+    .link-btn:hover {
+      color: var(--bronze-bright);
+      text-decoration: underline;
+    }
+
+    .demo-notice {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(139, 94, 60, 0.12);
+      border: 1px dashed rgba(194, 145, 104, 0.42);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .support-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-top: 14px;
     }
-    .support-item {
+
+    .support-btn {
+      width: 100%;
       padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(7, 15, 27, 0.7);
-      font-size: 13px;
-      color: var(--cream);
-      text-align: start;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 15, 27, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .status-note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--bronze-light);
-      min-height: 18px;
+
+    .support-btn:hover {
+      border-color: var(--bronze-light);
+      background: rgba(139, 94, 60, 0.14);
+    }
+
+    .legal-body {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-switch {
+      margin-top: 16px;
       text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 560px) {
+      .header { padding: 14px 18px; }
+      .hero { padding: 12px 18px 28px; }
+      .cta-group { flex-direction: column; }
+      .btn { width: 100%; min-width: 0; }
+      .modal-card { padding: 22px 18px; }
+      .footer { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+      .logo-piece, .hero-copy { transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="ticker-wrap" aria-label="رسالة المنصة">
-    <div class="ticker-track" id="tickerTrack">
-      <span>مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي</span>
-      <span>•</span>
-      <span>بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام</span>
-      <span>•</span>
-      <span>مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي</span>
-      <span>•</span>
-      <span>بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام</span>
-    </div>
+
+  <!-- 1. TOP ANIMATED TICKER BAR -->
+  <div class="ticker-bar" aria-label="Platform Mission Ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
   </div>
 
-  <header>
-    <div class="brand-mini">
-      <span>مَكسب</span>
-      <span class="en">MAKSAB</span>
-    </div>
+  <!-- 2. MINIMAL HEADER -->
+  <header class="header">
+    <span class="header-mark">MAKSAB • PLATFORM</span>
+
     <div class="header-controls">
-      <button class="icon-btn" id="soundBtn" type="button" title="الصوت" aria-label="تشغيل أو كتم الصوت">
-        <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      <button type="button" class="icon-btn" id="soundToggleBtn" aria-pressed="false" aria-label="Toggle Sound" title="Sound">
+        <svg id="soundIconOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
         </svg>
       </button>
-      <button class="icon-btn" id="langBtn" type="button" title="اللغة" aria-label="تغيير اللغة">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M2 12h20"/>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-        </svg>
-      </button>
-      <div class="lang-menu" id="langMenu">
-        <button class="lang-option active" data-lang="ar">العربية</button>
-        <button class="lang-option" data-lang="en">English</button>
-        <button class="lang-option" data-lang="ku">کوردی</button>
+
+      <div class="lang-wrapper" id="langWrapper">
+        <button type="button" class="globe-btn" id="globeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Change Language">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+
+        <div class="lang-menu" id="langMenu" role="menu">
+          <button type="button" class="lang-option active" data-lang="ar" role="menuitem">
+            <span>العربية</span>
+            <span class="check-dot"></span>
+          </button>
+          <button type="button" class="lang-option" data-lang="en" role="menuitem">
+            <span>English</span>
+            <span class="check-dot"></span>
+          </button>
+          <button type="button" class="lang-option" data-lang="ku" role="menuitem">
+            <span>كوردى</span>
+            <span class="check-dot"></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="logo-stage assemble" id="logoStage">
-      <svg class="logo-svg" viewBox="0 0 560 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 3. CENTER HERO -->
+  <main class="hero">
+    <div class="logo-stage" id="logoStage" role="button" tabindex="0" aria-label="MAKSAB Emblem">
+      <svg class="logo-svg" viewBox="0 0 430 124" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#D2A679"/>
-            <stop offset="55%" stop-color="#8B5E3C"/>
-            <stop offset="100%" stop-color="#5E3D24"/>
+          <linearGradient id="bronzeGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D6A980" />
+            <stop offset="55%" stop-color="#C29168" />
+            <stop offset="100%" stop-color="#8B5E3C" />
+          </linearGradient>
+          <linearGradient id="bronzeGradText" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#F3F1EA" />
+            <stop offset="55%" stop-color="#D6A980" />
+            <stop offset="100%" stop-color="#C29168" />
           </linearGradient>
         </defs>
-        <path class="piece p-left" d="M28 134V34l44 48-20 20-24-26v58z" fill="url(#bronzeGrad)"/>
-        <path class="piece p-right" d="M138 134V76l-24 26-20-20 44-48v100z" fill="url(#bronzeGrad)"/>
-        <path class="piece p-arrow" d="M28 134L142 28h-24v-12h44v44h-12V36L42 142z" fill="url(#bronzeGrad)"/>
-        <rect class="piece p-c1" x="62" y="74" width="7" height="22" rx="1.5" fill="#C29168"/>
-        <rect class="piece p-c2" x="79" y="58" width="7" height="32" rx="1.5" fill="#D2A679"/>
-        <rect class="piece p-c3" x="96" y="66" width="7" height="24" rx="1.5" fill="#8B5E3C"/>
-        <text class="piece p-text-ar" x="210" y="92" fill="url(#bronzeGrad)" font-family="IBM Plex Sans Arabic, sans-serif" font-size="56" font-weight="700">مَكسب</text>
-        <text class="piece p-text-en" x="212" y="132" fill="#C29168" font-family="Inter, sans-serif" font-size="25" font-weight="600" letter-spacing="0.22em">MAKSAB</text>
+
+        <g>
+          <!-- Left Pillar of M -->
+          <path class="logo-piece p-left-pillar" d="M22 32L38 48V106H22V32Z" fill="url(#bronzeGradMain)" />
+          <!-- Inner Diagonal of M -->
+          <path class="logo-piece p-inner-diag" d="M38 48L70 80L102 44V67L70 102L38 69V48Z" fill="url(#bronzeGradMain)" />
+          <!-- Right Pillar of M -->
+          <path class="logo-piece p-right-pillar" d="M102 44L118 28V106H102V44Z" fill="url(#bronzeGradMain)" />
+
+          <!-- Micro Candlesticks -->
+          <g class="logo-piece p-candle-1" fill="#C29168">
+            <rect x="57" y="25" width="2.2" height="24" rx="1.1" />
+            <rect x="54.2" y="31" width="7.8" height="12" rx="1.2" />
+          </g>
+          <g class="logo-piece p-candle-2" fill="#D6A980">
+            <rect x="73" y="16" width="2.2" height="28" rx="1.1" />
+            <rect x="70.2" y="22" width="7.8" height="15" rx="1.2" />
+          </g>
+          <g class="logo-piece p-candle-3" fill="#A6754F">
+            <rect x="89" y="11" width="2.2" height="22" rx="1.1" />
+            <rect x="86.2" y="16" width="7.8" height="11" rx="1.2" />
+          </g>
+
+          <!-- Rising Trend Arrow -->
+          <path class="logo-piece p-arrow-shaft" d="M12 108L68 58L82 71L128 24" stroke="url(#bronzeGradMain)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="logo-piece p-arrow-head" d="M111 21H133V43" stroke="#D6A980" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- WORDMARK -->
+        <text
+          class="logo-piece p-text-ar"
+          x="286"
+          y="70"
+          text-anchor="middle"
+          fill="url(#bronzeGradText)"
+          font-family="IBM Plex Sans Arabic, sans-serif"
+          font-size="56"
+          font-weight="700"
+          direction="rtl"
+        >مَكسب</text>
+
+        <text
+          class="logo-piece p-text-en"
+          x="286"
+          y="101"
+          text-anchor="middle"
+          fill="#C29168"
+          font-family="Inter, sans-serif"
+          font-size="17"
+          font-weight="600"
+          letter-spacing="9.5"
+        >MAKSAB</text>
       </svg>
     </div>
 
-    <h1 class="hero-title" id="heroTitle">انضباط يتفوق على الضجيج</h1>
-    <p class="hero-subtitle" id="heroSubtitle">
-      منصة عربية عالمية لتطوير المتداول علمياً ونفسياً وعملياً — فهم الأسواق، إدارة المخاطر، ومراجعة القرارات دون توصيات.
-    </p>
+    <div class="hero-copy" id="heroCopy">
+      <h1 class="hero-title" data-i18n="heroTitle">بيئة علمية ونفسية لصناعة متداول واعٍ ومنضبط</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        نطوّر فهمك للأسواق وإدارة المخاطر والانضباط النفسي بخطى مدروسة. لسنا منصة توصيات، بل مساحة احترافية لتطوير المتداول على المدى الطويل.
+      </p>
 
-    <div class="cta-group">
-      <button class="btn-primary" id="openRegisterBtn" type="button">إنشاء حساب</button>
-      <button class="btn-secondary" id="openLoginBtn" type="button">تسجيل الدخول</button>
+      <div class="cta-group">
+        <button type="button" class="btn btn-primary" onclick="openModal('registerModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span data-i18n="createAccount">إنشاء حساب</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" onclick="openModal('loginModal')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          <span data-i18n="signIn">تسجيل الدخول</span>
+        </button>
+      </div>
     </div>
   </main>
 
-  <footer>
+  <!-- 4. FOOTER -->
+  <footer class="footer">
     <span>© 2026 مَكسب | MAKSAB</span>
-    <button type="button" id="termsBtn">شروط الاستخدام</button>
-    <button type="button" id="privacyBtn">سياسة الخصوصية</button>
+    <div class="footer-links">
+      <button type="button" class="footer-link" onclick="openModal('termsModal')" data-i18n="terms">شروط الاستخدام</button>
+      <button type="button" class="footer-link" onclick="openModal('privacyModal')" data-i18n="privacy">سياسة الخصوصية</button>
+    </div>
   </footer>
 
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
-    <div class="modal-card" id="modalCard">
-      <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">×</button>
-      <div id="modalBody"></div>
+  <!-- MODALS -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="loginTitle" data-i18n="signInTitle">تسجيل الدخول</h2>
+          <p class="modal-desc" data-i18n="signInDesc">أهلاً بعودتك إلى مَكسب | MAKSAB</p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAllModals()" aria-label="Close">✕</button>
+      </div>
+      <form id="loginForm" onsubmit="handleDemoSubmit(event, 'login')">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail" data-i18n="emailLabel">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" class="form-input" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" class="form-input" placeholder="••••••••" required />
+            <button type="button" class="toggle-pw" onclick="togglePassword('loginPassword', this)" aria-label="Toggle Password"></button>
+          </div>
+        </div>
+        <div class="form-aux-row">
+          <button type="button" class="link-btn" onclick="openForgotView()" data-i18n="forgotPassword">نسيت كلمة المرور؟</button>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="signIn">تسجيل الدخول</button>
+        <div id="loginNotice" class="demo-notice hidden"></div>
+      </form>
+      <div class="modal-switch">
+        <span data-i18n="noAccount">ليس لديك حساب؟</span>
+        <button type="button" class="link-btn" onclick="openModal('registerModal')" data-i18n="createAccount">إنشاء حساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="registerTitle" data-i18n="createAccountTitle">إنشاء حساب جديد</h2>
+          <p class="modal-desc" data-i18n="createAccountDesc">ابدأ رحلتك نحو تداول أكثر وعياً وانضباطاً</p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAllModals()" aria-label="Close">✕</button>
+      </div>
+      <form id="registerForm" onsubmit="handleDemoSubmit(event, 'register')">
+        <div class="form-group">
+          <label class="form-label" for="regName" data-i18n="fullNameLabel">الاسم الكامل</label>
+          <input id="regName" type="text" class="form-input" placeholder="أحمد علي" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail" data-i18n="emailLabel">البريد الإلكتروني</label>
+          <input id="regEmail" type="email" class="form-input" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" class="form-input" placeholder="••••••••" minlength="6" required />
+            <button type="button" class="toggle-pw" onclick="togglePassword('regPassword', this)" aria-label="Toggle Password"></button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regCountry" data-i18n="countryLabel">الدولة</label>
+          <select id="regCountry" class="form-select" onchange="updateDialCode()">
+            <option value="+964">العراق — Iraq (+964)</option>
+            <option value="+966">السعودية — Saudi Arabia (+966)</option>
+            <option value="+971">الإمارات — UAE (+971)</option>
+            <option value="+20">مصر — Egypt (+20)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regWhatsapp" data-i18n="whatsappLabel">رقم واتساب</label>
+          <div class="phone-row">
+            <input id="regDialCode" type="text" class="form-input dial-input" value="+964" readonly />
+            <input id="regWhatsapp" type="tel" class="form-input" placeholder="770 000 0000" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="createAccount">إنشاء حساب</button>
+        <div id="registerNotice" class="demo-notice hidden"></div>
+      </form>
+      <div class="modal-switch">
+        <span data-i18n="haveAccount">لديك حساب بالفعل؟</span>
+        <button type="button" class="link-btn" onclick="openModal('loginModal')" data-i18n="signIn">تسجيل الدخول</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="forgotTitle" data-i18n="forgotTitle">استعادة كلمة المرور</h2>
+          <p class="modal-desc" data-i18n="forgotDesc">أدخل بريدك الإلكتروني وتواصل مع فريق الدعم الرسمي</p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeAllModals()" aria-label="Close">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="forgotEmail" data-i18n="emailLabel">البريد الإلكتروني</label>
+        <input id="forgotEmail" type="email" class="form-input" placeholder="name@example.com" oninput="updateSupportLinks()" />
+      </div>
+      <div class="support-list">
+        <a id="supportWhatsapp" class="support-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span>
+          <span style="color:var(--bronze-light);font-size:0.8rem;" data-i18n="sendPrepared">إرسال رسالة جاهزة</span>
+        </a>
+        <a id="supportTelegram" class="support-btn" href="https://t.me/" target="_blank" rel="noopener noreferrer">
+          <span>Telegram</span>
+          <span style="color:var(--bronze-light);font-size:0.8rem;" data-i18n="sendPrepared">إرسال رسالة جاهزة</span>
+        </a>
+      </div>
+      <div class="modal-switch">
+        <button type="button" class="link-btn" onclick="openModal('loginModal')" data-i18n="backToSignIn">العودة إلى تسجيل الدخول</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="terms">شروط الاستخدام</h2>
+        <button type="button" class="close-btn" onclick="closeAllModals()" aria-label="Close">✕</button>
+      </div>
+      <div class="legal-body" data-i18n="termsBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="privacy">سياسة الخصوصية</h2>
+        <button type="button" class="close-btn" onclick="closeAllModals()" aria-label="Close">✕</button>
+      </div>
+      <div class="legal-body" data-i18n="privacyBody"></div>
     </div>
   </div>
 
   <script>
-    const i18n = {
+    const TRANSLATIONS = {
       ar: {
         dir: 'rtl',
-        ticker: 'مَكسب | MAKSAB — منصة عربية عالمية لتعليم التداول، إدارة المخاطر، والانضباط النفسي • بدون توصيات أو وعود ربح — بناء متداول واعٍ ومستدام •',
-        title: 'انضباط يتفوق على الضجيج',
-        subtitle: 'منصة عربية عالمية لتطوير المتداول علمياً ونفسياً وعملياً — فهم الأسواق، إدارة المخاطر، ومراجعة القرارات دون توصيات.',
-        register: 'إنشاء حساب',
-        login: 'تسجيل الدخول',
+        ticker: 'مَكسب | MAKSAB — نصنع متداولاً واعياً، منضبطاً، ومتمكناً من إدارة المخاطر وفهم الأسواق العالمية • ليست منصة توصيات، بل بيئة علمية ونفسية للتطور المستمر',
+        heroTitle: 'بيئة علمية ونفسية لصناعة متداول واعٍ ومنضبط',
+        heroSubtitle: 'نطوّر فهمك للأسواق وإدارة المخاطر والانضباط النفسي بخطى مدروسة. لسنا منصة توصيات، بل مساحة احترافية لتطوير المتداول على المدى الطويل.',
+        createAccount: 'إنشاء حساب',
+        signIn: 'تسجيل الدخول',
+        signInTitle: 'تسجيل الدخول',
+        signInDesc: 'أهلاً بعودتك إلى مَكسب | MAKSAB',
+        createAccountTitle: 'إنشاء حساب جديد',
+        createAccountDesc: 'ابدأ رحلتك نحو تداول أكثر وعياً وانضباطاً',
+        fullNameLabel: 'الاسم الكامل',
+        emailLabel: 'البريد الإلكتروني',
+        passwordLabel: 'كلمة المرور',
+        countryLabel: 'الدولة',
+        whatsappLabel: 'رقم واتساب',
+        forgotPassword: 'نسيت كلمة المرور؟',
+        forgotTitle: 'استعادة كلمة المرور',
+        forgotDesc: 'أدخل بريدك الإلكتروني وتواصل مع فريق الدعم الرسمي',
+        sendPrepared: 'إرسال رسالة جاهزة',
+        backToSignIn: 'العودة إلى تسجيل الدخول',
+        noAccount: 'ليس لديك حساب؟',
+        haveAccount: 'لديك حساب بالفعل؟',
         terms: 'شروط الاستخدام',
         privacy: 'سياسة الخصوصية',
-        fullName: 'الاسم الكامل',
-        email: 'البريد الإلكتروني',
-        password: 'كلمة المرور',
-        show: 'إظهار',
-        hide: 'إخفاء',
-        country: 'الدولة',
-        whatsapp: 'رقم واتساب',
-        forgot: 'نسيت كلمة المرور؟',
-        haveAccount: 'لدي حساب بالفعل',
-        needAccount: 'إنشاء حساب جديد',
-        submitLogin: 'دخول',
-        submitRegister: 'إتمام التسجيل',
-        demoNote: 'واجهة تجريبية — الربط الخلفي والمصادقة يُضافان في المرحلة القادمة.'
+        termsBody: 'منصة مَكسب | MAKSAB مخصصة للتعليم والتوعية وتطوير مهارات المتداولين وإدارة المخاطر والانضباط النفسي فقط. لا تقدم المنصة أي توصيات استثمارية.',
+        privacyBody: 'نحترم خصوصية بياناتك بالكامل. في النسخة النهائية سيتم حفظ البيانات عبر نظام مصادقة آمن ومشفر.',
+        demoLoginMsg: 'وضع التصميم التجريبي: سيتم ربط نظام المصادقة في المرحلة التالية.',
+        demoRegMsg: 'وضع التصميم التجريبي: تم التحقق من الحقول بنجاح.',
+        supportPrefix: 'مرحباً فريق دعم مَكسب، أحتاج مساعدة في استعادة كلمة المرور لحسابي: '
       },
       en: {
         dir: 'ltr',
-        ticker: 'MAKSAB | مَكسب — Global Arabic Trading Education, Risk Management & Discipline • No Signals or Profit Promises — Built for Sustainable Traders •',
-        title: 'Discipline Over Noise',
-        subtitle: 'A global platform for scientific, psychological, and practical trader growth — market mastery, risk control, and journaled execution.',
-        register: 'Create Account',
-        login: 'Sign In',
+        ticker: 'MAKSAB | مَكسب — Building aware, disciplined traders skilled in risk management and understanding global markets • Not a signals platform',
+        heroTitle: 'A Scientific & Psychological Space for Disciplined Traders',
+        heroSubtitle: 'We develop your market understanding, risk management, and mental discipline step by step.',
+        createAccount: 'Create Account',
+        signIn: 'Sign In',
+        signInTitle: 'Sign In',
+        signInDesc: 'Welcome back to MAKSAB | مَكسب',
+        createAccountTitle: 'Create New Account',
+        createAccountDesc: 'Start your journey toward aware, disciplined trading',
+        fullNameLabel: 'Full Name',
+        emailLabel: 'Email Address',
+        passwordLabel: 'Password',
+        countryLabel: 'Country',
+        whatsappLabel: 'WhatsApp Number',
+        forgotPassword: 'Forgot Password?',
+        forgotTitle: 'Reset Password',
+        forgotDesc: 'Enter your email and contact support',
+        sendPrepared: 'Open prepared message',
+        backToSignIn: 'Back to Sign In',
+        noAccount: "Don't have an account?",
+        haveAccount: 'Already have an account?',
         terms: 'Terms of Use',
         privacy: 'Privacy Policy',
-        fullName: 'Full Name',
-        email: 'Email Address',
-        password: 'Password',
-        show: 'Show',
-        hide: 'Hide',
-        country: 'Country',
-        whatsapp: 'WhatsApp Number',
-        forgot: 'Forgot password?',
-        haveAccount: 'Already have an account',
-        needAccount: 'Create new account',
-        submitLogin: 'Sign In',
-        submitRegister: 'Register',
-        demoNote: 'Interface preview — backend authentication will be connected in the next phase.'
+        termsBody: 'MAKSAB is dedicated to trading education, risk management, and psychological discipline.',
+        privacyBody: 'We respect your privacy. Accounts will be secured via encrypted authentication.',
+        demoLoginMsg: 'Prototype mode: Backend authentication will be connected next.',
+        demoRegMsg: 'Prototype mode: Fields validated successfully.',
+        supportPrefix: 'Hello MAKSAB Support, I need help resetting my password for: '
       },
       ku: {
         dir: 'rtl',
-        ticker: 'مَكسب | MAKSAB — سەکۆی جیهانی عەرەبی بۆ فێربوونی بازرگانی، بەڕێوەبردنی مەترسی و دیسپلین • بێ ڕاسپاردە و بەڵێنی قازانج •',
-        title: 'دیسپلین لە پێش دەنگەدەنگەوەیە',
-        subtitle: 'سەکۆیەک بۆ پەرەپێدانی زانستی و دەروونی و کرداری بازرگانان — تێگەیشتن لە بازاڕ و پێداچوونەوەی بڕیارەکان.',
-        register: 'دروستکردنی هەژمار',
-        login: 'چوونە ژوورەوە',
+        ticker: 'مَكسب | MAKSAB — دروستکردنی بازرگانێکی هۆشیار و ڕێکخراو • پلاتفۆرمی سیگناڵ نییە',
+        heroTitle: 'ژینگەیەکی زانستی و دەروونی بۆ دروستکردنی بازرگانێکی ڕێکخراو',
+        heroSubtitle: 'تێگەیشتنت لە بازاڕ و بەڕێوەبردنی مەترسی پەرەپێدەدەین.',
+        createAccount: 'دروستکردنی هەژمار',
+        signIn: 'چوونەژوورەوە',
+        signInTitle: 'چوونەژوورەوە',
+        signInDesc: 'بەخێربێیتەوە بۆ مَكسب | MAKSAB',
+        createAccountTitle: 'دروستکردنی هەژماری نوێ',
+        createAccountDesc: 'گەشتەکەت دەستپێبکە',
+        fullNameLabel: 'ناوی تەواو',
+        emailLabel: 'ئیمەیڵ',
+        passwordLabel: 'وشەی نهێنی',
+        countryLabel: 'وڵات',
+        whatsappLabel: 'ژمارەی واتساپ',
+        forgotPassword: 'وشەی نهێنیت لەبیرچووە؟',
+        forgotTitle: 'گەڕاندنەوەی وشەی نهێنی',
+        forgotDesc: 'ئیمەیڵەکەت بنووسە',
+        sendPrepared: 'ناردنی پەیام',
+        backToSignIn: 'گەڕانەوە',
+        noAccount: 'هەژمارت نییە؟',
+        haveAccount: 'هەژمارت هەیە؟',
         terms: 'مەرجەکانی بەکارهێنان',
         privacy: 'سیاسەتی تایبەتمەندی',
-        fullName: 'ناوی تەواو',
-        email: 'ئیمەیڵ',
-        password: 'وشەی نهێنی',
-        show: 'پیشانبدە',
-        hide: 'بشارەوە',
-        country: 'وڵات',
-        whatsapp: 'ژمارەی وەتساپ',
-        forgot: 'وشەی نهێنیت لەبیرچووە؟',
-        haveAccount: 'هەژمارم هەیە',
-        needAccount: 'هەژمارێکی نوێ دروست بکە',
-        submitLogin: 'چوونە ژوورەوە',
-        submitRegister: 'تۆمارکردن',
-        demoNote: 'ڕووکاری تاقیکاری — بەستنەوەی سێرڤەر لە قۆناغی داهاتوودا دەبێت.'
+        termsBody: 'پلاتفۆرمی مَكسب تەنها بۆ فێربوون و بەڕێوەبردنی مەترسییە.',
+        privacyBody: 'ڕێز لە تایبەتمەندی زانیارییەکانت دەگرین.',
+        demoLoginMsg: 'دۆخی تاقیکاری.',
+        demoRegMsg: 'دۆخی تاقیکاری.',
+        supportPrefix: 'سڵاو تیمی پاڵپشتی مَكسب: '
       }
     };
 
+    const EYE_OPEN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF_SVG  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
     let currentLang = 'ar';
-    let soundEnabled = true;
+    let isMuted = false;
     let audioCtx = null;
 
-    function playAssemblySound() {
-      if (!soundEnabled) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const now = audioCtx.currentTime;
-        const pad = audioCtx.createOscillator();
-        const padGain = audioCtx.createGain();
-        pad.type = 'sine';
-        pad.frequency.setValueAtTime(92, now);
-        pad.frequency.exponentialRampToValueAtTime(148, now + 2.6);
-        padGain.gain.setValueAtTime(0.0001, now);
-        padGain.gain.linearRampToValueAtTime(0.045, now + 0.8);
-        padGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
-        pad.connect(padGain).connect(audioCtx.destination);
-        pad.start(now);
-        pad.stop(now + 3.05);
-
-        [0.18, 0.45, 0.78, 1.15, 1.55].forEach((offset, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(360 + i * 75, now + offset);
-          gain.gain.setValueAtTime(0.0001, now + offset);
-          gain.gain.linearRampToValueAtTime(0.03, now + offset + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start(now + offset);
-          osc.stop(now + offset + 0.16);
-        });
-
-        const chime = audioCtx.createOscillator();
-        const chimeGain = audioCtx.createGain();
-        chime.type = 'sine';
-        chime.frequency.setValueAtTime(528, now + 2.55);
-        chimeGain.gain.setValueAtTime(0.0001, now + 2.55);
-        chimeGain.gain.linearRampToValueAtTime(0.055, now + 2.62);
-        chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-        chime.connect(chimeGain).connect(audioCtx.destination);
-        chime.start(now + 2.55);
-        chime.stop(now + 3.45);
-      } catch (_) {}
+    function renderTicker(text) {
+      const track = document.getElementById('tickerTrack');
+      const segment = `<span class="ticker-item"><span>${text}</span><span class="ticker-dot"></span></span>`;
+      track.innerHTML = segment.repeat(4);
     }
 
-    function applyLang(lang) {
+    function applyLanguage(lang) {
       currentLang = lang;
-      const d = i18n[lang];
+      const dict = TRANSLATIONS[lang];
       document.documentElement.lang = lang;
-      document.documentElement.dir = d.dir;
-      document.getElementById('tickerTrack').innerHTML =
-        `<span>${d.ticker}</span><span>${d.ticker}</span>`;
-      document.getElementById('heroTitle').textContent = d.title;
-      document.getElementById('heroSubtitle').textContent = d.subtitle;
-      document.getElementById('openRegisterBtn').textContent = d.register;
-      document.getElementById('openLoginBtn').textContent = d.login;
-      document.getElementById('termsBtn').textContent = d.terms;
-      document.getElementById('privacyBtn').textContent = d.privacy;
-      document.querySelectorAll('.lang-option').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+      document.documentElement.dir = dict.dir;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      renderTicker(dict.ticker);
+      updateSupportLinks();
+      closeLangMenu();
     }
 
-    const langBtn = document.getElementById('langBtn');
+    const globeBtn = document.getElementById('globeBtn');
     const langMenu = document.getElementById('langMenu');
-    langBtn.addEventListener('click', () => langMenu.classList.toggle('open'));
-    document.addEventListener('click', (e) => {
-      if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
-        langMenu.classList.remove('open');
-      }
-    });
-    document.querySelectorAll('.lang-option').forEach(btn => {
-      btn.addEventListener('click', () => {
-        applyLang(btn.dataset.lang);
-        langMenu.classList.remove('open');
-      });
+    const langWrapper = document.getElementById('langWrapper');
+
+    function closeLangMenu() {
+      langMenu.classList.remove('open');
+      globeBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    globeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !langMenu.classList.contains('open');
+      langMenu.classList.toggle('open', willOpen);
+      globeBtn.setAttribute('aria-expanded', String(willOpen));
     });
 
-    const soundBtn = document.getElementById('soundBtn');
-    const soundIcon = document.getElementById('soundIcon');
-    soundBtn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      soundIcon.style.opacity = soundEnabled ? '1' : '0.4';
-      if (soundEnabled) playAssemblySound();
+    document.querySelectorAll('.lang-option').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langWrapper.contains(e.target)) closeLangMenu();
     });
 
     const logoStage = document.getElementById('logoStage');
-    logoStage.addEventListener('click', () => {
-      logoStage.classList.remove('assemble');
-      void logoStage.offsetWidth;
-      logoStage.classList.add('assemble');
-      playAssemblySound();
-    });
+    const heroCopy = document.getElementById('heroCopy');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIconOn = document.getElementById('soundIconOn');
+    const soundIconOff = document.getElementById('soundIconOff');
 
-    window.addEventListener('pointerdown', function once() {
-      playAssemblySound();
-      window.removeEventListener('pointerdown', once);
-    }, { passive: true });
-
-    const backdrop = document.getElementById('modalBackdrop');
-    const modalBody = document.getElementById('modalBody');
-
-    function openModal(html) {
-      modalBody.innerHTML = html;
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden', 'false');
+    function updateSoundButtonUI() {
+      soundToggleBtn.classList.toggle('muted', isMuted);
+      soundToggleBtn.setAttribute('aria-pressed', String(isMuted));
+      soundIconOn.classList.toggle('hidden', isMuted);
+      soundIconOff.classList.toggle('hidden', !isMuted);
     }
-    function closeModal() {
-      backdrop.classList.remove('open');
-      backdrop.setAttribute('aria-hidden', 'true');
-    }
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
 
-    function bindPasswordToggle() {
-      const btn = modalBody.querySelector('.pass-toggle');
-      const inp = modalBody.querySelector('input[type="password"], input[data-pass]');
-      if (!btn || !inp) return;
-      const d = i18n[currentLang];
-      btn.addEventListener('click', () => {
-        const isHidden = inp.type === 'password';
-        inp.type = isHidden ? 'text' : 'password';
-        btn.textContent = isHidden ? d.hide : d.show;
+    function playAssemblySound() {
+      if (isMuted) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+
+      const now = audioCtx.currentTime + 0.02;
+      const freqs = [440, 659.25, 880];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+        gain.gain.linearRampToValueAtTime(0.05, now + idx * 0.08 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 1.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + idx * 0.08 + 1.25);
       });
     }
 
-    function renderLogin() {
-      const d = i18n[currentLang];
-      openModal(`
-        <div class="modal-title">${d.login}</div>
-        <div class="modal-sub">MAKSAB</div>
-        <form id="authForm">
-          <div class="field">
-            <label>${d.email}</label>
-            <input type="email" required placeholder="name@example.com" />
-          </div>
-          <div class="field">
-            <label>${d.password}</label>
-            <div class="pass-wrap">
-              <input type="password" data-pass required />
-              <button type="button" class="pass-toggle">${d.show}</button>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary modal-submit">${d.submitLogin}</button>
-        </form>
-        <div class="modal-links">
-          <button type="button" id="toForgot">${d.forgot}</button>
-          <button type="button" id="toRegister">${d.needAccount}</button>
-        </div>
-        <div class="status-note" id="authNote"></div>
-      `);
-      bindPasswordToggle();
-      document.getElementById('toRegister').onclick = renderRegister;
-      document.getElementById('toForgot').onclick = renderForgot;
-      document.getElementById('authForm').onsubmit = (e) => {
-        e.preventDefault();
-        document.getElementById('authNote').textContent = d.demoNote;
-      };
-    }
-
-    function renderRegister() {
-      const d = i18n[currentLang];
-      openModal(`
-        <div class="modal-title">${d.register}</div>
-        <div class="modal-sub">MAKSAB</div>
-        <form id="authForm">
-          <div class="field">
-            <label>${d.fullName}</label>
-            <input type="text" required />
-          </div>
-          <div class="field">
-            <label>${d.email}</label>
-            <input type="email" required placeholder="name@example.com" />
-          </div>
-          <div class="field">
-            <label>${d.password}</label>
-            <div class="pass-wrap">
-              <input type="password" data-pass required minlength="8" />
-              <button type="button" class="pass-toggle">${d.show}</button>
-            </div>
-          </div>
-          <div class="field">
-            <label>${d.country}</label>
-            <select id="countrySelect">
-              <option value="+964" selected>العراق / Iraq (+964)</option>
-              <option value="+966">السعودية / Saudi Arabia (+966)</option>
-              <option value="+971">الإمارات / UAE (+971)</option>
-              <option value="+20">مصر / Egypt (+20)</option>
-              <option value="+962">الأردن / Jordan (+962)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>${d.whatsapp}</label>
-            <div class="phone-row">
-              <input type="text" id="dialCode" value="+964" readonly />
-              <input type="tel" required placeholder="7700000000" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary modal-submit">${d.submitRegister}</button>
-        </form>
-        <div class="modal-links">
-          <span></span>
-          <button type="button" id="toLogin">${d.haveAccount}</button>
-        </div>
-        <div class="status-note" id="authNote"></div>
-      `);
-      bindPasswordToggle();
-      const countrySel = document.getElementById('countrySelect');
-      const dialInp = document.getElementById('dialCode');
-      countrySel.addEventListener('change', () => { dialInp.value = countrySel.value; });
-      document.getElementById('toLogin').onclick = renderLogin;
-      document.getElementById('authForm').onsubmit = (e) => {
-        e.preventDefault();
-        document.getElementById('authNote').textContent = d.demoNote;
-      };
-    }
-
-    function renderForgot() {
-      const d = i18n[currentLang];
-      openModal(`
-        <div class="modal-title">${d.forgot}</div>
-        <div class="modal-sub">MAKSAB</div>
-        <div class="field">
-          <label>${d.email}</label>
-          <input type="email" id="resetEmail" placeholder="name@example.com" />
-        </div>
-        <div class="support-box">
-          <div class="support-item">WhatsApp — الدعم الرسمي</div>
-          <div class="support-item">Instagram — الدعم الرسمي</div>
-          <div class="support-item">Telegram — الدعم الرسمي</div>
-        </div>
-        <div class="modal-links">
-          <span></span>
-          <button type="button" id="backLogin">${d.login}</button>
-        </div>
-      `);
-      document.getElementById('backLogin').onclick = renderLogin;
-    }
-
-    document.getElementById('openLoginBtn').addEventListener('click', renderLogin);
-    document.getElementById('openRegisterBtn').addEventListener('click', renderRegister);
-    document.getElementById('termsBtn').addEventListener('click', () => {
-      openModal(`<div class="modal-title">${i18n[currentLang].terms}</div><div class="modal-sub">مَكسب | MAKSAB</div><p style="font-size:14px;line-height:1.8;color:var(--muted);">منصة تعليمية وتطويرية للمتداولين ولا تقدم توصيات مالية أو وعوداً بالأرباح.</p>`);
-    });
-    document.getElementById('privacyBtn').addEventListener('click', () => {
-      openModal(`<div class="modal-title">${i18n[currentLang].privacy}</div><div class="modal-sub">مَكسب | MAKSAB</div><p style="font-size:14px;line-height:1.8;color:var(--muted);">نحترم خصوصية بيانات الأعضاء ولا نعرض كلمات المرور بأي شكل.</p>`);
+    soundToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      updateSoundButtonUI();
+      if (!isMuted) playAssemblySound();
     });
 
-    applyLang('ar');
+    function playLogoAssembly(withSound = true) {
+      logoStage.classList.remove('assembled');
+      void logoStage.offsetWidth;
+      requestAnimationFrame(() => {
+        logoStage.classList.add('assembled');
+        heroCopy.classList.add('visible');
+        if (withSound) playAssemblySound();
+      });
+    }
+
+    logoStage.addEventListener('click', () => playLogoAssembly(true));
+
+    function openModal(id) {
+      closeAllModals();
+      document.getElementById(id).classList.add('open');
+      document.getElementById('loginNotice')?.classList.add('hidden');
+      document.getElementById('registerNotice')?.classList.add('hidden');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAllModals();
+      });
+    });
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.innerHTML = isHidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+    }
+
+    function updateDialCode() {
+      document.getElementById('regDialCode').value = document.getElementById('regCountry').value;
+    }
+
+    function openForgotView() {
+      const typedEmail = document.getElementById('loginEmail').value.trim();
+      if (typedEmail) document.getElementById('forgotEmail').value = typedEmail;
+      updateSupportLinks();
+      openModal('forgotModal');
+    }
+
+    function updateSupportLinks() {
+      const email = document.getElementById('forgotEmail').value.trim() || '---';
+      const msg = encodeURIComponent(TRANSLATIONS[currentLang].supportPrefix + email);
+      document.getElementById('supportWhatsapp').href = `https://wa.me/?text=${msg}`;
+      document.getElementById('supportTelegram').href = `https://t.me/share/url?url=&text=${msg}`;
+    }
+
+    function handleDemoSubmit(e, mode) {
+      e.preventDefault();
+      const noticeEl = document.getElementById(mode === 'login' ? 'loginNotice' : 'registerNotice');
+      noticeEl.textContent = mode === 'login' ? TRANSLATIONS[currentLang].demoLoginMsg : TRANSLATIONS[currentLang].demoRegMsg;
+      noticeEl.classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.toggle-pw').forEach(btn => { btn.innerHTML = EYE_OPEN_SVG; });
+      updateSoundButtonUI();
+      applyLanguage('ar');
+      setTimeout(() => playLogoAssembly(false), 120);
+    });
   </script>
 </body>
 </html>
